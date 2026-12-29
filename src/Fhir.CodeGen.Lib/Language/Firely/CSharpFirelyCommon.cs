@@ -203,7 +203,14 @@ public static class CSharpFirelyCommon
                 return "GreaterThan";
         }
 
-        string[] bits = name.Split([' ', '-']);
+        string[] bits = name.Split([' ', '-'], StringSplitOptions.RemoveEmptyEntries);
+
+        // match FhirSanitizationUtils.SanitizeForProperty when there is nothing to build a name from
+        if (bits.Length == 0)
+        {
+            return "None";
+        }
+
         string result = string.Empty;
         foreach (string bit in bits)
         {
